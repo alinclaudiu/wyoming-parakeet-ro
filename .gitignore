@@ -1,0 +1,21 @@
+# Modele (mari) — nu le urcam in git; se descarca/convertesc la build
+models/
+*.nemo
+*.onnx
+*.onnx.data
+hf_model/
+out/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.bak
+*.bak2
+

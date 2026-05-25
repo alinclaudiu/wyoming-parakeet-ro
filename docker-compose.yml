@@ -1,0 +1,28 @@
+services:
+  wyoming-parakeet-ro:
+    # Foloseste imaginea publicata pe GHCR...
+    image: ghcr.io/alinclaudiu/wyoming-parakeet-ro:latest
+    # ...sau construieste local (comenteaza 'image' de mai sus si decomenteaza):
+    # build: .
+    container_name: wyoming-parakeet-ro
+    restart: unless-stopped
+    ports:
+      - "10300:10300"
+    volumes:
+      - ./models:/models
+    environment:
+      MODEL: "/models/sped-ro-onnx"
+      MODEL_DIR: "/models"
+      URI: "tcp://0.0.0.0:10300"
+      OMP_NUM_THREADS: "4"
+      # Repo HF cu ONNX-ul pre-convertit — modelul se descarca automat la primul start.
+      # Inlocuieste cu repo-ul tau dupa ce rulezi scripts/upload_to_hf.sh
+      ONNX_REPO: "AlinClaudiu/SpeD-ParakeetRo-110M-onnx"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]   # alege placa; "1" pentru a doua
+              capabilities: [gpu]
+
